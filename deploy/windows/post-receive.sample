@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BRANCH="refs/heads/main"
+TARGET="C:/Sites/ppap"
+GIT_DIR="$(pwd)"
+
+while read -r oldrev newrev refname; do
+  if [[ "$refname" == "$BRANCH" ]]; then
+    echo "[deploy] Deploying $BRANCH to $TARGET"
+    git --work-tree="$TARGET" --git-dir="$GIT_DIR" checkout -f main
+    echo "[deploy] Done"
+  fi
+done
